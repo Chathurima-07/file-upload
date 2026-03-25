@@ -3,7 +3,7 @@ import Post from "../models/Post.js";
 
 const router = express.Router();
 
-// Create Post
+
 router.post("/", async (req, res) => {
   try {
     const { title, content, coverImage } = req.body;
@@ -23,7 +23,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Get Posts
+
 router.get("/", async (req, res) => {
   const posts = await Post.find().sort({ createdAt: -1 });
   res.json(posts);
